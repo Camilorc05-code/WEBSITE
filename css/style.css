@@ -1588,3 +1588,95 @@ hr.fancy{border:none;height:1px;background:linear-gradient(90deg,transparent,var
 @media(max-width:1100px){
   .sk-highlights{grid-template-columns:1fr;}
 }
+
+/* ===== Skills showcase layout (modern, no %) ===== */
+.sk-intro{
+  max-width:720px;
+  color:var(--txt2);
+  font-size:.98rem;
+  line-height:1.8;
+  margin:-2.2rem 0 2.2rem;
+}
+.sk-wrap-modern{
+  display:grid;
+  grid-template-columns:280px minmax(0,1fr);
+  gap:2rem;
+  align-items:stretch;
+}
+.sk-wrap-modern .sk-tabs{
+  width:100%;
+  padding:1rem;
+  border-radius:20px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(14px);
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+.sk-wrap-modern .sk-tab{
+  border-radius:14px;
+  padding:1rem 1rem;
+}
+.sk-wrap-modern .sk-tab.act{
+  transform:translateX(0);
+}
+.sk-wrap-modern .sk-panel{
+  min-height:100%;
+  padding:2rem;
+  border-radius:24px;
+  background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(14px);
+  box-shadow:0 14px 40px rgba(0,0,0,.10);
+}
+[data-theme="light"] .sk-wrap-modern .sk-panel{
+  background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(248,251,255,.86));
+}
+.sk-wrap-modern .sk-pane-head{
+  margin-bottom:1.2rem;
+  padding-bottom:1.1rem;
+}
+.sk-wrap-modern .sk-desc{
+  max-width:760px;
+  margin-bottom:1.3rem;
+}
+.sk-block-label{
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--txt3);
+  margin:0 0 .85rem;
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+}
+.sk-block-label::before{
+  content:'';
+  width:18px;
+  height:1px;
+  background:var(--acc);
+}
+.sk-wrap-modern .sk-highlights{
+  margin-top:0;
+  margin-bottom:1.4rem;
+}
+.sk-wrap-modern .sk-techs{
+  margin-bottom:0;
+}
+.sk-wrap-modern .skt{
+  padding:.48rem .9rem;
+  border-radius:999px;
+}
+@media(max-width:1000px){
+  .sk-wrap-modern{grid-template-columns:1fr;}
+  .sk-wrap-modern .sk-tabs{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.6rem;
+  }
+}
+@media(max-width:640px){
+  .sk-wrap-modern .sk-tabs{grid-template-columns:1fr;}
+  .sk-wrap-modern .sk-panel{padding:1.25rem;}
+  .sk-intro{margin:-1rem 0 1.6rem;font-size:.92rem;}
+}
