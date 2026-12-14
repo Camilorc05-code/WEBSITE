@@ -98,6 +98,39 @@ if(window.innerWidth>900){
   },{passive:true});
 }else{blob.style.display='none';}
 
+/* ── Skill cards: 3D tilt + glow ─────── */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cards=document.querySelectorAll('.sk-card');
+  cards.forEach(function(card){
+    var raf=null;
+    function onMove(e){
+      if(window.innerWidth<900) return;
+      var r=card.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width;
+      var y=(e.clientY-r.top)/r.height;
+      var ry=(x-0.5)*10;
+      var rx=(0.5-y)*10;
+      if(raf) cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(function(){
+        card.style.setProperty('--mx',(x*100)+'%');
+        card.style.setProperty('--my',(y*100)+'%');
+        card.style.setProperty('--rx',rx.toFixed(2)+'deg');
+        card.style.setProperty('--ry',ry.toFixed(2)+'deg');
+      });
+    }
+    function onLeave(){
+      if(raf) cancelAnimationFrame(raf);
+      card.style.setProperty('--rx','0deg');
+      card.style.setProperty('--ry','0deg');
+      card.style.setProperty('--mx','50%');
+      card.style.setProperty('--my','50%');
+    }
+    card.addEventListener('mousemove',onMove,{passive:true});
+    card.addEventListener('mouseleave',onLeave);
+  });
+})();
+
 /* ── Back to top ─────────────────────── */
 document.getElementById('btt').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 
